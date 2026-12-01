@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121511">
+  <title>Déclic — arrêt progressif</title>
+  <style>
+    :root{--ink:#171a16;--muted:#70756d;--line:#e7e9e3;--paper:#fbfbf9;--lime:#d9ff6e;--soft:#f1f2ed;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em}button,input{font:inherit}button{cursor:pointer}
+    .wrap{max-width:980px;margin:auto;padding:0 24px}header{padding:22px 0 54px;border-bottom:1px solid var(--line)}.nav{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:750;letter-spacing:.03em;text-transform:uppercase}.brand{display:flex;gap:8px;align-items:center}.dot{width:9px;height:9px;border-radius:50%;background:var(--lime)}.saved{color:var(--muted);font-size:.7rem;text-transform:none;letter-spacing:0;font-weight:600}
+    .intro{padding-top:74px;max-width:700px}.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:750}.intro h1{font-size:clamp(3.35rem,9vw,6.8rem);line-height:.88;letter-spacing:-.075em;margin:16px 0 20px;max-width:690px}.intro h1 span{display:inline-block;background:var(--lime);padding:0 .1em}.intro p{max-width:500px;font-size:1rem;line-height:1.6;color:#545950;margin:0}
+    main{padding:44px 0 70px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{border:1px solid var(--line);background:#fff;border-radius:var(--radius)}.settings{padding:25px}.label{display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:21px}.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}.field label{display:block;font-size:.78rem;font-weight:700;margin:0 0 7px}.field small{color:var(--muted);font-size:.69rem;display:block;line-height:1.35;margin-top:5px}.field input{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);padding:11px 10px;font-size:.9rem;outline:none}.field input:focus{border-color:#9aca25;box-shadow:0 0 0 3px rgba(217,255,110,.4)}.wide{grid-column:span 2}.stable{display:flex;align-items:flex-start;gap:10px;padding:12px;background:var(--soft);border-radius:10px}.stable input{accent-color:#272b23;width:16px;height:16px;margin-top:1px}.stable label{font-size:.78rem;font-weight:750}.stable p{font-size:.69rem;color:var(--muted);line-height:1.35;margin:3px 0 0}.hidden{display:none}
+    .result{background:var(--ink);color:white;padding:27px;display:flex;min-height:330px;flex-direction:column;justify-content:space-between}.result .label{color:#aeb4a8}.finish-copy{color:#c9cdc5;font-size:.8rem;margin:0 0 8px}.finish-date{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:780;letter-spacing:-.06em;line-height:1.02;margin:0}.days{display:flex;align-items:end;justify-content:space-between;border-top:1px solid #383d34;padding-top:17px;gap:15px}.days strong{font-size:1.7rem;letter-spacing:-.06em}.days span{font-size:.7rem;line-height:1.35;color:#b7bdb2;text-align:right;max-width:142px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.chip{font-size:.68rem;font-weight:700;border:1px solid #454b40;color:#d9ded4;border-radius:999px;padding:6px 9px}
+    .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:49px 0 15px;gap:15px}.section-title h2{font-size:1.05rem;letter-spacing:-.035em;margin:0}.section-title p{margin:0;color:var(--muted);font-size:.74rem}.plan{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}.progress{padding:22px 21px 15px;display:flex;align-items:center;gap:13px}.track{height:6px;background:var(--soft);border-radius:10px;overflow:hidden;flex:1}.bar{background:var(--lime);height:100%;width:0;transition:width .3s}.progress-text{font-size:.68rem;color:var(--muted);white-space:nowrap}.days-list{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line)}.day{padding:15px 12px;min-height:126px;border-right:1px solid var(--line)}.day:last-child{border-right:0}.day.today{background:#f6f8ef}.day.pause{background:#fff8f3}.day-number{font-size:.65rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.day-date{font-size:.76rem;font-weight:750;margin-top:7px}.day-time{font-size:.87rem;font-weight:760;letter-spacing:-.04em;margin-top:22px;white-space:nowrap}.day-status{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#a76a38;margin-top:6px}.note{margin-top:19px;padding:17px 19px;border-left:3px solid var(--lime);background:#f4f6ef;font-size:.79rem;line-height:1.55;color:#4d5449}.note b{color:var(--ink)}footer{color:var(--muted);font-size:.68rem;line-height:1.5;padding:8px 0 33px}
+    @media(max-width:680px){.wrap{padding:0 17px}header{padding-bottom:43px}.intro{padding-top:54px}.intro h1{font-size:clamp(3.2rem,18vw,4.7rem)}.grid{grid-template-columns:1fr}.result{min-height:260px}.form{gap:15px 10px}.days-list{overflow-x:auto;grid-template-columns:repeat(7,minmax(102px,1fr))}.section-title{margin-top:38px;display:block}.section-title p{margin-top:5px}.saved{font-size:.65rem}.day{min-height:116px}.nav{font-size:.72rem}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><nav class="nav"><div class="brand"><i class="dot"></i>Déclic</div><div class="saved" id="saveStatus">Enregistré sur cet appareil</div></nav><div class="intro"><div class="kicker">Réduire progressivement</div><h1>Un peu moins.<br><span>Chaque jour.</span></h1><p>Un plan simple pour reprendre la main sur ta puff, sans t’imposer un arrêt brutal.</p></div></div></header>
+  <main class="wrap">
+    <section class="grid">
+      <div class="card settings"><span class="label">Ton programme</span><div class="form">
+        <div class="field"><label for="startDate">Date de départ</label><input id="startDate" type="date"></div>
+        <div class="field"><label for="reduction">Réduction</label><input id="reduction" type="number" min="5" step="5" value="30"><small>minutes à chaque étape</small></div>
+        <div class="field"><label for="startTime">Début de plage</label><input id="startTime" type="time" value="06:30"></div>
+        <div class="field"><label for="endTime">Fin de départ</label><input id="endTime" type="time" value="20:30"></div>
+        <div class="wide stable"><input id="stableEnabled" type="checkbox" checked><div><label for="stableEnabled">Journée stable</label><p>Une journée sans réduction pour garder un rythme qui reste réaliste.</p></div></div>
+        <div class="field" id="stableField"><label for="stableEvery">Une fois tous les</label><input id="stableEvery" type="number" min="2" max="30" value="7"><small>jours</small></div>
+      </div></div>
+      <aside class="card result"><div><span class="label">Date d’objectif</span><p class="finish-copy">Ta première journée sans plage autorisée :</p><h2 class="finish-date" id="finishDate">—</h2><div class="chips"><span class="chip" id="steps">—</span><span class="chip" id="stableCount">—</span></div></div><div class="days"><strong id="duration">—</strong><span>jusqu’à ton objectif, à partir de ta date de départ</span></div></aside>
+    </section>
+    <section><div class="section-title"><h2>Les 7 prochains jours</h2><p>Le jour stable conserve la même heure de fin.</p></div><div class="plan"><div class="progress"><div class="track"><div class="bar" id="bar"></div></div><span class="progress-text" id="progressText">Calcul…</span></div><div class="days-list" id="daysList"></div></div></section>
+    <div class="note"><b>Le bon objectif :</b> la régularité, pas la perfection. Si une étape est difficile, garde-la un jour de plus plutôt que d’abandonner le plan.</div>
+  </main>
+  <footer class="wrap">Outil de repère personnel, pas un avis médical. Pour un accompagnement, tu peux aussi en parler à un professionnel de santé.</footer>
+  <script>
+    const ids=['startDate','startTime','endTime','reduction','stableEnabled','stableEvery']; const key='declic-puff-settings-v1'; const $=x=>document.getElementById(x); const pad=n=>String(n).padStart(2,'0');
+    function toMinutes(value){const [h,m]=value.split(':').map(Number);return h*60+m} function toTime(value){return `${pad(Math.floor(value/60))} h ${pad(value%60)}`} function addDays(date,n){const d=new Date(date);d.setDate(d.getDate()+n);return d}
+    function formatDate(date,long=true){return new Intl.DateTimeFormat('fr-FR',{weekday:long?'long':undefined,day:'numeric',month:'short',year:long?'numeric':undefined}).format(date).replace(/^./,c=>c.toUpperCase())}
+    function persist(){const state=Object.fromEntries(ids.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));localStorage.setItem(key,JSON.stringify(state));$('saveStatus').textContent='Enregistré sur cet appareil'}
+    function restore(){try{const state=JSON.parse(localStorage.getItem(key));if(state)ids.forEach(id=>{if(state[id]!==undefined){if($(id).type==='checkbox')$(id).checked=state[id];else $(id).value=state[id]}})}catch(e){}if(!$('startDate').value)$('startDate').value=new Date().toISOString().slice(0,10)}
+    function makePlan(){
+      const start=new Date($('startDate').value+'T12:00:00'), startMin=toMinutes($('startTime').value), endMin=toMinutes($('endTime').value), reduction=Math.max(5,Number($('reduction').value)||30), interval=Math.max(2,Number($('stableEvery').value)||7), useStable=$('stableEnabled').checked;
+      let remaining=Math.max(0,endMin-startMin), index=0, pauses=0;const plan=[];
+      while(true){const pause=useStable&&index>0&&(index+1)%interval===0;if(index>0&&!pause)remaining=Math.max(0,remaining-reduction);if(pause)pauses++;plan.push({date:addDays(start,index),remaining,pause,goal:remaining===0});if(remaining===0||index>250)break;index++}
+      const finish=plan.at(-1), reductions=Math.ceil(Math.max(0,endMin-startMin)/reduction), elapsed=plan.length-1;
+      $('finishDate').textContent=formatDate(finish.date);$('duration').textContent=elapsed===0?'Aujourd’hui':`${elapsed} jour${elapsed>1?'s':''}`;$('steps').textContent=`${reductions} étapes de ${reduction} min`;$('stableCount').textContent=useStable?`${pauses} jour${pauses>1?'s':''} stable${pauses>1?'s':''}`:'Sans jour stable';
+      $('bar').style.width=Math.min(100,((endMin-startMin-finish.remaining)/Math.max(endMin-startMin,1))*100)+'%';$('progressText').textContent=`Jour ${plan.length} · objectif`;
+      $('daysList').innerHTML=plan.slice(0,7).map((day,i)=>`<article class="day ${i===0?'today':''} ${day.pause?'pause':''}"><div class="day-number">Jour ${i+1}</div><div class="day-date">${formatDate(day.date,false)}</div><div class="day-time">6 h 30 → ${toTime(startMin+day.remaining)}</div>${day.pause?'<div class="day-status">Journée stable</div>':''}</article>`).join('');
+    }
+    function update(){persist();$('stableField').classList.toggle('hidden',!$('stableEnabled').checked);makePlan()} restore();ids.forEach(id=>$(id).addEventListener('input',update));$('stableEnabled').addEventListener('change',update);update();
+  </script>
+</body>
+</html>
+
